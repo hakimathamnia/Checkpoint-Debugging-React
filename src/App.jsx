@@ -9,10 +9,12 @@ function App() {
   const [cart, setCart] = useState([]);
   const [query, setQuery] = useState("");
 
+  // Create a new array and a new object for the updated item:
+  // React compares references, so mutating the existing item never triggers a re-render.
   const increaseQuantity = (id) => {
-    const item = cart.find((i) => i.id === id);
-    item.quantity += 1;
-    setCart(cart);
+    setCart((prevCart) =>
+      prevCart.map((item) => (item.id === id ? { ...item, quantity: item.quantity + 1 } : item))
+    );
   };
 
   const addToCart = (product) => {
