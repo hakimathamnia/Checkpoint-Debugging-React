@@ -1,16 +1,48 @@
-# React + Vite
+# Checkpoint – Debugging React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Tech Corner** is a small React shop used to practise debugging with **React Developer Tools**. It has several components that share state through props: product list, search bar, cart with quantities and a gift wrap option, and a cart total.
 
-Currently, two official plugins are available:
+The app was written with five bugs (wrong prop name, mutated state, wrong data type, duplicated state and index keys). I found them with the Components tab of React DevTools, fixed them one by one and documented each step.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+➡️ **Full debugging report: [DEBUGGING.md](DEBUGGING.md)** (symptoms, DevTools screenshots, causes, fixes and checks)
 
-## React Compiler
+Author: Hakim Athamnia – [github.com/hakimathamnia](https://github.com/hakimathamnia)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![The app after debugging](docs/screenshots/app-fixed.png)
 
-## Expanding the Oxlint configuration
+## Run the app
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+Then open the app and the **⚛ Components** tab of React Developer Tools.
+
+## See the bugs
+
+The first commit contains the version with the bugs, and each fix has its own commit:
+
+```bash
+git log --oneline
+git checkout c7ff12e      # version with the 5 bugs
+git checkout main         # fixed version
+```
+
+## Structure
+
+```
+src/
+├── App.jsx                  cart and search state, handlers
+├── data/products.js         catalogue (prices come as strings, like from an API)
+└── components/
+    ├── SearchBar.jsx        controlled search input
+    ├── ProductList.jsx      list of products
+    ├── ProductCard.jsx      one product + "Add to cart"
+    ├── Cart.jsx             list of cart items
+    ├── CartItem.jsx         one cart line, local "gift wrap" state
+    └── CartSummary.jsx      number of items and total
+docs/screenshots/            React DevTools screenshots before / after each fix
+```
+
+Built with React 19 and Vite.
