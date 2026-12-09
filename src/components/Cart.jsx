@@ -8,8 +8,10 @@ function Cart({ items, onIncrease, onRemove }) {
         <p className="empty">Your cart is empty.</p>
       ) : (
         <ul>
-          {items.map((item, index) => (
-            <CartItem key={index} item={item} onIncrease={onIncrease} onRemove={onRemove} />
+          {/* The key must identify the product, not its position: with the index,
+              removing an item made the next one reuse its local state (gift wrap). */}
+          {items.map((item) => (
+            <CartItem key={item.id} item={item} onIncrease={onIncrease} onRemove={onRemove} />
           ))}
         </ul>
       )}
