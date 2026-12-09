@@ -8,7 +8,7 @@ function ProductList({ products, onAddToCart }) {
   return (
     <div className="product-list">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} addToCart={onAddToCart} />
+        <ProductCard key={product.id} product={product} onAdd={onAddToCart} />
       ))}
     </div>
   );
