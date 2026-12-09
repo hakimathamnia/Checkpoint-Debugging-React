@@ -5,7 +5,7 @@ function ProductCard({ product, onAdd }) {
     <div className="product-card">
       <span className="category">{product.category}</span>
       <h3>{product.name}</h3>
-      <p className="price">€{product.price}</p>
+      <p className="price">€{product.price.toFixed(2)}</p>
       <p className={outOfStock ? "stock out" : "stock"}>
         {outOfStock ? "Out of stock" : `${product.stock} in stock`}
       </p>
